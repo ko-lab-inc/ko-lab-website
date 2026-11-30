@@ -327,6 +327,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        source: '/fr/contact.php',
+        destination: '/fr/contact',
+        statusCode: 301,
+      },
+      {
         source: '/en/services.php',
         destination: '/en/nos-capacites',
         statusCode: 301,
