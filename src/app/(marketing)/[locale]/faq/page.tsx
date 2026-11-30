@@ -1,6 +1,6 @@
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { notFound, redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { ListeFaq } from '@/components/sections/BlocsGeo'
 import { buttonVariants } from '@/components/ui/Button'
@@ -27,9 +27,10 @@ import '@/styles/theme-sombre.css'
  * zones desservies, délais, capacités, location ou achat, soumission,
  * contact. Le contenu vit dans lib/geo/contenu.ts.
  *
- * FRANÇAIS SEULEMENT pour ce lot : /en/faq renvoie vers /fr/faq (307, pas
- * 308 : la version anglaise est appelée à exister). Pas de hreflang tant
- * qu'il n'y a pas de vraie traduction, même règle que sitemap.ts.
+ * FRANÇAIS SEULEMENT pour ce lot : /en/faq renvoie vers /fr/faq en 308
+ * (permanentRedirect) pour que Google consolide la canonique sur /fr/faq.
+ * Le hreflang déclare fr + x-default vers /fr/faq (pas de variante en
+ * tant qu'il n'y a pas de vraie traduction anglaise).
  *
  * Le bloc FAQPage ne déclare QUE les questions générales. Celles de chaque
  * service sont affichées ici aussi, mais déclarées sur leur propre page :
@@ -51,7 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: PAGE_FAQ.metaTitre,
     description: PAGE_FAQ.metaDescription,
-    alternates: { canonical: `/fr${ROUTES.faq}` },
+    alternates: {
+      canonical: `/fr${ROUTES.faq}`,
+      languages: { fr: `/fr${ROUTES.faq}`, 'x-default': `/fr${ROUTES.faq}` },
+    },
   }
 }
 
@@ -62,7 +66,7 @@ export default async function FaqPage({ params }: Props) {
 
   const reglages = await lireReglages()
   const contenu = contenuGeo(locale, reglages)
-  if (!contenu) redirect(`/fr${ROUTES.faq}`)
+  if (!contenu) permanentRedirect(`/fr${ROUTES.faq}`)
 
   const tCta = await getTranslations('Capacites.cta')
   const absence = messageAbsence(reglages, locale)

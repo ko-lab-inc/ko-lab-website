@@ -351,6 +351,15 @@ const nextConfig: NextConfig = {
         destination: '/fr/nos-capacites',
         statusCode: 301,
       },
+      // Canonique FAQ : next-intl redirige /faq → /fr/faq en 307
+      // (temporaire), ce qui fait que Google choisit /faq comme
+      // canonique au lieu de /fr/faq. Cette entrée intercepte /faq
+      // AVANT le proxy et renvoie un vrai 301 permanent.
+      {
+        source: '/faq',
+        destination: '/fr/faq',
+        statusCode: 301,
+      },
     ]
   },
 
