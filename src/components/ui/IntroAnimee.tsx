@@ -108,9 +108,7 @@ export function IntroAnimee() {
     } catch {
       dejaVue = true
     }
-    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (dejaVue || reduit) return // reste 'inactive' : le hero s'affiche direct
+    if (dejaVue) return // reste 'inactive' : le hero s'affiche direct
 
     setEtape('mots')
   }, [])
