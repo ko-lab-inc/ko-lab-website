@@ -49,7 +49,6 @@ const PAGES_SERVICES: readonly [CleMeta, string][] = [
   ['production', ROUTES.production],
   ['operations', ROUTES.operations],
   ['lab', ROUTES.lab],
-  ['noel', ROUTES.noel],
 ]
 
 const PAGES_ENTREPRISE: readonly [CleMeta, string][] = [

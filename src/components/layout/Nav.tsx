@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
+import Image from 'next/image'
+
 import { Link, usePathname } from '@/i18n/navigation'
 import { useScrolled } from '@/hooks/useScrolled'
 import { buttonVariants } from '@/components/ui/Button'
@@ -217,35 +219,19 @@ export function Nav({
       <div className="flex w-full items-center gap-4 px-6 py-4 lg:gap-6 lg:px-10 xl:px-16">
         {/* -------------------------- Zone gauche : logo -------------------------- */}
         <div className="flex flex-1 items-center">
-          {/*
-            Wordmark sur deux lignes — « KO-LAB » noir, « INC. » bleu en
-            dessous, d'après le logo réel de l'entreprise (5 septembre 2026).
-            Pas d'animation au survol (skill 08).
-
-            ⚠️ BLEU SUR FOND CLAIR — exception assumée, pas un oubli.
-            CLAUDE.md l'interdit pour le petit texte : `--ko-blue` sur
-            `--ko-cream` ne fait que 2,13:1. La règle vise le texte à LIRE
-            (libellés, liens, corps) ; un logotype n'en est pas. WCAG le dit
-            explicitement — SC 1.4.3, exception « Logotypes » : le texte qui
-            fait partie d'un logo ou d'un nom de marque n'est soumis à aucune
-            exigence de contraste. Le nom reste par ailleurs lisible en entier
-            par un lecteur d'écran, et « KO-LAB », qui porte l'information,
-            est en `--ko-ink` à plein contraste juste au-dessus.
-
-            Ne pas généraliser : cette exception vaut pour CE bloc et pour lui
-            seul. Tout autre texte bleu sur fond clair reste interdit.
-
-            `leading-none` sur les deux lignes : à interligne normal, les deux
-            mots se seraient décollés et le bloc aurait dépassé les 44px des
-            liens voisins, ce qui aurait fait grandir la barre entière.
-          */}
           <Link
             href={ROUTES.accueil}
             aria-label="KO-LAB INC."
-            className="font-mono font-medium uppercase leading-none tracking-[0.18em] text-ko-ink"
           >
-            <span className="block text-base">KO-LAB</span>
-            <span className="mt-1 block text-sm text-ko-blue">INC.</span>
+            <Image
+              unoptimized
+              src="/images/logos/ko-lab-officiel.svg"
+              alt="KO-LAB INC."
+              width={120}
+              height={60}
+              className="h-10 w-auto sm:h-12"
+              priority
+            />
           </Link>
         </div>
 

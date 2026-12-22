@@ -236,7 +236,6 @@ const DATES_PAR_ROUTE: Partial<Record<string, () => Promise<Date>>> = {
   [ROUTES.realisations]: dateRealisations,
   [ROUTES.boutique]: async () => plusRecente(Object.values(await datesProduits())) ?? DATE_CONTENU_STATIQUE,
   [ROUTES.concours]: dateConcours,
-  [ROUTES.noel]: async () => DATE_PAGES_GEO,
   [ROUTES.faq]: async () => DATE_PAGES_GEO,
   [ROUTES.mentionsLegales]: async () => DATE_PAGES_GEO,
 }
@@ -268,10 +267,6 @@ const ROUTES_STATIQUES = [
   ROUTES.contact,
   ROUTES.politiqueConfidentialite,
   ROUTES.conditionsUtilisation,
-  // Corrections GEO du 14 novembre 2026. /noel était une page indexable et
-  // bilingue absente d'ici depuis sa création (16 octobre) : simple oubli.
-  // /faq et /mentions-legales sont neuves, en français seulement.
-  ROUTES.noel,
   ROUTES.faq,
   ROUTES.mentionsLegales,
 ]
@@ -311,7 +306,6 @@ const ROUTES_BILINGUES = new Set<string>([
   // Priorité d).
   ROUTES.politiqueConfidentialite,
   ROUTES.conditionsUtilisation,
-  ROUTES.noel,
 ])
 
 /**
