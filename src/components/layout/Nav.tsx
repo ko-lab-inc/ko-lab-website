@@ -229,7 +229,7 @@ export function Nav({
               alt="KO-LAB INC."
               width={452}
               height={200}
-              className="h-12 w-auto sm:h-14"
+              className="h-8 w-auto sm:h-10"
               priority
             />
           </Link>
