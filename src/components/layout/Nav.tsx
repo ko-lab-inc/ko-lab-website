@@ -192,11 +192,11 @@ export function Nav({
         // 3 septembre 2026). Le panneau mobile est opaque (bg-ko-cream) et
         // couvre déjà cette zone : au-dessus d'eux, il les masque proprement
         // tant qu'il est ouvert, sans toucher à leur propre z-index.
-        'sticky top-0 z-50 bg-ko-cream transition-colors duration-250',
+        'sticky top-0 z-50 bg-ko-black transition-colors duration-250',
         // Filet qui apparaît au défilement — skill 20. Bordure toujours
         // présente mais transparente : pas de saut de hauteur à la bascule.
         'border-b',
-        scrolled ? 'border-ko-line' : 'border-transparent',
+        scrolled ? 'border-ko-line-d' : 'border-transparent',
       )}
     >
       {/*
@@ -225,11 +225,11 @@ export function Nav({
           >
             <Image
               unoptimized
-              src="/images/logos/ko-lab-officiel.svg"
+              src="/images/logos/ko-lab.png"
               alt="KO-LAB INC."
-              width={120}
-              height={60}
-              className="h-10 w-auto sm:h-12"
+              width={452}
+              height={200}
+              className="h-12 w-auto sm:h-14"
               priority
             />
           </Link>
@@ -260,7 +260,7 @@ export function Nav({
               href={href}
               aria-current={estActif(href) ? 'page' : undefined}
               className={cn(
-                'flex min-h-[44px] items-center text-sm text-ko-ink transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
+                'flex min-h-[44px] items-center text-sm text-ko-white transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
                 estActif(href) && 'font-medium',
               )}
             >
@@ -278,7 +278,7 @@ export function Nav({
               aria-expanded={capacitesOuvert}
               onClick={() => setCapacitesOuvert((v) => !v)}
               className={cn(
-                'flex min-h-[44px] items-center gap-1.5 text-sm text-ko-ink transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
+                'flex min-h-[44px] items-center gap-1.5 text-sm text-ko-white transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
                 capacitesActif && 'font-medium',
               )}
             >
@@ -314,7 +314,7 @@ export function Nav({
               href={href}
               aria-current={estActif(href) ? 'page' : undefined}
               className={cn(
-                'flex min-h-[44px] items-center text-sm text-ko-ink transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
+                'flex min-h-[44px] items-center text-sm text-ko-white transition-[text-decoration-color] duration-200 hover:underline hover:decoration-ko-blue hover:underline-offset-4',
                 estActif(href) && 'font-medium',
               )}
             >
@@ -360,7 +360,7 @@ export function Nav({
               // façon inutilisable, puisqu'il périme dès qu'on se connecte.
               prefetch={false}
               aria-label={t('compte')}
-              className="flex h-11 w-11 items-center justify-center text-ko-ink transition-colors duration-200 hover:text-ko-black"
+              className="flex h-11 w-11 items-center justify-center text-ko-white transition-colors duration-200 hover:text-ko-blue"
             >
               <IconeProfil taille={20} />
             </Link>
@@ -379,7 +379,7 @@ export function Nav({
             <Link
               href={ROUTES.connexion}
               prefetch={false}
-              className="flex min-h-[44px] items-center text-sm text-ko-muted transition-colors duration-200 hover:text-ko-ink"
+              className="flex min-h-[44px] items-center text-sm text-ko-muted-d transition-colors duration-200 hover:text-ko-white"
             >
               {t('se_connecter')}
             </Link>
@@ -392,7 +392,7 @@ export function Nav({
           <Link
             href={pathname}
             locale={autreLocale}
-            className="flex min-h-[44px] items-center text-sm text-ko-muted transition-colors duration-200 hover:text-ko-ink"
+            className="flex min-h-[44px] items-center text-sm text-ko-muted-d transition-colors duration-200 hover:text-ko-white"
           >
             {autreLocale === 'en' ? 'English' : 'Français'}
           </Link>
@@ -426,19 +426,19 @@ export function Nav({
               vocabulaire de lignes fines du design system. */}
           <span
             className={cn(
-              'block h-px w-6 bg-ko-ink transition-transform duration-250',
+              'block h-px w-6 bg-ko-white transition-transform duration-250',
               menuOuvert && 'translate-y-[7px] rotate-45',
             )}
           />
           <span
             className={cn(
-              'block h-px w-6 bg-ko-ink transition-opacity duration-250',
+              'block h-px w-6 bg-ko-white transition-opacity duration-250',
               menuOuvert && 'opacity-0',
             )}
           />
           <span
             className={cn(
-              'block h-px w-4 bg-ko-ink transition-all duration-250',
+              'block h-px w-4 bg-ko-white transition-all duration-250',
               menuOuvert && 'w-6 -translate-y-[7px] -rotate-45',
             )}
           />
@@ -457,9 +457,9 @@ export function Nav({
           // une ligne. ⚠️ Cette valeur est couplée à la hauteur de la barre —
           // toute retouche du wordmark ou du padding doit la faire remesurer,
           // sinon le panneau déborde sous le bas de l'écran.
-          className="max-h-[calc(100svh-81px)] overflow-y-auto border-t border-ko-line bg-ko-cream px-6 pb-10 pt-6 lg:hidden"
+          className="max-h-[calc(100svh-81px)] overflow-y-auto border-t border-ko-line-d bg-ko-black px-6 pb-10 pt-6 lg:hidden"
         >
-          <ul className="mb-8 divide-y divide-ko-line border-y border-ko-line">
+          <ul className="mb-8 divide-y divide-ko-line-d border-y border-ko-line-d">
             {liensAvant.map(({ key, href }) => (
               <li key={key}>
                 <Link
@@ -468,7 +468,7 @@ export function Nav({
                   aria-current={estActif(href) ? 'page' : undefined}
                   className={cn(
                     'flex min-h-[52px] items-center text-base',
-                    estActif(href) ? 'font-medium text-ko-ink' : 'text-ko-ink',
+                    estActif(href) ? 'font-medium text-ko-white' : 'text-ko-white',
                   )}
                 >
                   {t(key)}
@@ -477,10 +477,10 @@ export function Nav({
             ))}
           </ul>
 
-          <p className={cn('label-mono mb-3', capacitesActif && 'text-ko-ink')}>
+          <p className={cn('label-mono mb-3', capacitesActif && 'text-ko-white')}>
             {t('capacites')}
           </p>
-          <ul className="mb-8 border-l border-ko-line">
+          <ul className="mb-8 border-l border-ko-line-d">
             {ROUTES_CAPACITES.map(({ key, href }) => (
               <li key={key}>
                 <Link
@@ -489,7 +489,7 @@ export function Nav({
                   aria-current={estActif(href) ? 'page' : undefined}
                   className={cn(
                     'flex min-h-[44px] items-center pl-5 text-base',
-                    estActif(href) ? 'font-medium text-ko-ink' : 'text-ko-ink',
+                    estActif(href) ? 'font-medium text-ko-white' : 'text-ko-white',
                   )}
                 >
                   {t(key)}
@@ -498,7 +498,7 @@ export function Nav({
             ))}
           </ul>
 
-          <ul className="mb-8 divide-y divide-ko-line border-y border-ko-line">
+          <ul className="mb-8 divide-y divide-ko-line-d border-y border-ko-line-d">
             {liensApres.map(({ key, href }) => (
               <li key={key}>
                 <Link
@@ -507,7 +507,7 @@ export function Nav({
                   aria-current={estActif(href) ? 'page' : undefined}
                   className={cn(
                     'flex min-h-[52px] items-center text-base',
-                    estActif(href) ? 'font-medium text-ko-ink' : 'text-ko-ink',
+                    estActif(href) ? 'font-medium text-ko-white' : 'text-ko-white',
                   )}
                 >
                   {t(key)}
@@ -532,7 +532,7 @@ export function Nav({
                   href={ROUTES.compte}
                   prefetch={false}
                   onClick={() => setMenuOuvert(false)}
-                  className="flex min-h-[44px] items-center gap-2 text-sm text-ko-muted"
+                  className="flex min-h-[44px] items-center gap-2 text-sm text-ko-muted-d"
                 >
                   <IconeProfil taille={18} />
                   {t('compte')}
@@ -548,7 +548,7 @@ export function Nav({
                   href={ROUTES.connexion}
                   prefetch={false}
                   onClick={() => setMenuOuvert(false)}
-                  className="flex min-h-[44px] items-center text-sm text-ko-muted"
+                  className="flex min-h-[44px] items-center text-sm text-ko-muted-d"
                 >
                   {t('se_connecter')}
                 </Link>
@@ -563,7 +563,7 @@ export function Nav({
                 href={pathname}
                 locale={autreLocale}
                 onClick={() => setMenuOuvert(false)}
-                className="ml-auto flex min-h-[44px] items-center text-sm text-ko-muted"
+                className="ml-auto flex min-h-[44px] items-center text-sm text-ko-muted-d"
               >
                 {autreLocale === 'en' ? 'English' : 'Français'}
               </Link>
